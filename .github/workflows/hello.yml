@@ -1,0 +1,16 @@
+name: Hello
+
+on: workflow_dispatch
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "Hello Tarun, this ran on a GitHub computer!"
+
+      - name: Show where we are
+        run: |
+          whoami
+          pwd
+          date
