@@ -1,26 +1,26 @@
 name: Hello
 
-on: 
+on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-
 
 jobs:
   greet:
     runs-on: ubuntu-latest
-        steps:
+    steps:
       - name: Say hello
-        run: echo "..."
+        run: echo "Hello Tarun, this ran on a GitHub computer!"
 
       - name: Show where we are
         run: |
-          ...
+          whoami
+          pwd
+          date
 
       - name: Who triggered me
         run: |
           echo "Event: ${{ github.event_name }}"
           echo "Branch: ${{ github.ref_name }}"
-          echo "By: ${{ github.actor }}"       
+          echo "By: ${{ github.actor }}"
