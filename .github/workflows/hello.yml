@@ -1,6 +1,12 @@
 name: Hello
 
-on: workflow_dispatch
+on: 
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+
 
 jobs:
   greet:
@@ -14,3 +20,8 @@ jobs:
           whoami
           pwd
           date
+      - name: who triggered me
+        run:
+        echo "Event: ${{github.event_name}}}"
+        echo "Branch: ${{github.ref_name}}"
+        echo "By: ${{github.actor}}"        
