@@ -48,3 +48,4 @@ export function barChart(labels, values, { yFmt = v => v, empty = 'No data yet' 
   });
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
 
+}
