@@ -11,17 +11,16 @@ on:
 jobs:
   greet:
     runs-on: ubuntu-latest
-    steps:
+        steps:
       - name: Say hello
-        run: echo "Hello Tarun, this ran on a GitHub computer!"
+        run: echo "..."
 
       - name: Show where we are
         run: |
-          whoami
-          pwd
-          date
-      - name: who triggered me
-        run:
-        echo "Event: ${{github.event_name}}}"
-        echo "Branch: ${{github.ref_name}}"
-        echo "By: ${{github.actor}}"        
+          ...
+
+      - name: Who triggered me
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "By: ${{ github.actor }}"       
