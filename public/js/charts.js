@@ -47,4 +47,4 @@ export function barChart(labels, values, { yFmt = v => v, empty = 'No data yet' 
     g += `<text class="tk" x="${(x + bw * 0.32).toFixed(1)}" y="${H - 6}" text-anchor="middle">${labels[i]}</text>`;
   });
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`;
-}
+
