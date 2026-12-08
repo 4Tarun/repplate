@@ -18,9 +18,18 @@ jobs:
           whoami
           pwd
           date
-
       - name: Who triggered me
         run: |
           echo "Event: ${{ github.event_name }}"
           echo "Branch: ${{ github.ref_name }}"
           echo "By: ${{ github.actor }}"
+      - name: Before checkout
+        run: ls -la
+
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: After checkout
+        run: |
+          ls -la
+          ls public/js    
