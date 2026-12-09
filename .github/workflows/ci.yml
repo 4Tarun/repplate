@@ -1,32 +1,30 @@
 name: CI
 
 on:
-  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
 
-
 jobs:
-  checks:
+  lint:
     runs-on: ubuntu-latest
     steps:
-      - name: checkout code
-        uses: actions/checkout@v6
-
-      - name: setup node.js
-        uses: actions/setup-node@v6
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
 
-      - name: show node version
-        run: node -v
-
-      - name: check js syntax
-        run: |
-          for f in public/js/*.js; do
-            echo "Checking $f"
-            node --input-type=module --check < "$f"
-          done  
-      
-      
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
