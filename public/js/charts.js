@@ -8,7 +8,7 @@ function niceRange(min, max) {
 }
 
 // series: [{ pts: [[x(ms), y]], cls: 'line'|'avg'|'dots' }]
-export function lineChart(series, { yFmt = v => v, xFmt = x => '', empty = 'No data yet' } = {}) {
+export function lineChart(series, { yFmt = v => v, xFmt = () => '', empty = 'No data yet' } = {}) {
   const pts = series.flatMap(s => s.pts);
   if (!pts.length) return `<div class="chart-empty">${empty}</div>`;
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);

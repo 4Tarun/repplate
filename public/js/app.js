@@ -403,7 +403,7 @@ function renderToday() {
 
 // ---------- gym ----------
 function renderGym() {
-  const k = C.todayKey(), pk = planKey(), pl = plan();
+  const k = C.todayKey(), pl = plan();
   const dayId = workoutDayFor(k), wd = pl.days[dayId];
   const ph = phase();
   const exCards = wd.items.map(([ex, n0, reps], idx) => {

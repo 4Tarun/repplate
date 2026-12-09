@@ -1,0 +1,17 @@
+name: Tarun
+City: Hyderabad
+
+your job:
+  -
+    title: software engineer
+    company: Tech Solutions
+    years: 2
+
+gym plan:
+  -
+  days: Monday, Wednesday, Friday
+  - monday-
+    exercises:
+      - bench press
+      - squats
+      - deadlifts    
