@@ -13,6 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    environment:
+      name: production
+      url: https://repplate-717a3.web.app
     steps:
       - uses: actions/checkout@v6
       - uses: FirebaseExtended/action-hosting-deploy@v0
