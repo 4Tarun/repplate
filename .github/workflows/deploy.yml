@@ -18,6 +18,13 @@ jobs:
       url: https://repplate-717a3.web.app
     steps:
       - uses: actions/checkout@v6
+
+      - name: Stamp service worker version
+        run: sed -i "s/const VERSION = '.*';/const VERSION = 'rp-${GITHUB_SHA::7}';/" public/sw.js
+
+      - name: Show stamped version
+        run: grep -n "const VERSION" public/sw.js
+
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
